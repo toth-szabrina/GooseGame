@@ -1,0 +1,289 @@
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            rgba(70, 48, 29, 0.12),
+            rgba(70, 48, 29, 0.12)
+        ),
+        #d7c29b;
+
+    color: #2c2118;
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+main {
+    width: min(1400px, 95%);
+}
+
+form {
+    width: 100%;
+}
+
+.characterBasics,
+.characteristics > div,
+.combatPoints > div,
+.Skills,
+.luck,
+.criticalInjuries,
+.combat.section,
+.Weapons,
+.inventory,
+.backpack,
+.wealth,
+.VandF,
+.status,
+.talents {
+    background: #e5d1a7;
+
+    border: 2px solid #493421;
+    outline: 1px solid #8b6843;
+    outline-offset: -6px;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 5px 10px rgba(35, 24, 15, 0.22),
+        inset 0 0 18px rgba(90, 60, 30, 0.08);
+}
+
+h1,
+h2,
+h3 {
+    color: #54291f;
+    letter-spacing: 0.05em;
+}
+
+h1 {
+    text-align: center;
+}
+
+h3 {
+    border-bottom: 1px solid #8b6843;
+    padding-bottom: 6px;
+}
+
+.characterBasics {
+    width: min(600px, 100%);
+    margin: 30px auto;
+    text-align: center;
+}
+
+.characteristics {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+
+    margin: 30px auto;
+}
+
+.characteristics > div {
+    text-align: center;
+    padding: 15px 8px;
+}
+
+.characteristics label {
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+}
+
+.characteristics input {
+    width: 60px;
+    text-align: center;
+}
+
+.combatPoints {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.combatPoints > div {
+    text-align: center;
+}
+
+.page1Main {
+    display: grid;
+    grid-template-columns: minmax(500px, 1.4fr) minmax(350px, 1fr);
+    gap: 25px;
+
+    align-items: start;
+    margin-top: 40px;
+}
+
+.page1Side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Weapons {
+    width: min(1100px, 100%);
+    margin: 35px auto;
+}
+
+.sheetPage2 {
+    margin-top: 60px;
+}
+
+.inventory {
+    width: min(850px, 100%);
+    margin: 0 auto 30px;
+}
+
+.page2Grid {
+    width: min(1000px, 100%);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.talents {
+    width: min(850px, 100%);
+    margin: 30px auto;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    background: rgba(255, 248, 224, 0.55);
+
+    border: none;
+    border-bottom: 1px solid #493421;
+
+    padding: 5px 8px;
+
+    color: #2c2118;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 1px solid #8b6843;
+    background: rgba(255, 248, 224, 0.8);
+}
+
+/* =========================
+   ARCHETYPE TABLES
+   ========================= */
+
+#archetypes table {
+    width: min(1000px, 90%);
+    margin: 25px auto;
+
+    border: 2px solid #493421;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    background: #e5d1a7;
+
+    box-shadow:
+        0 5px 10px rgba(35, 24, 15, 0.22),
+        inset 0 0 18px rgba(90, 60, 30, 0.08);
+}
+
+
+/* Belső cellák */
+
+#archetypes th,
+#archetypes td {
+    border: 1px solid #8b6843;
+    padding: 16px;
+    vertical-align: top;
+}
+
+
+/* Archetype neve */
+
+#archetypes thead th {
+    background: #c5a878;
+
+    color: #54291f;
+
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    padding: 12px;
+}
+
+
+/* Talentek */
+
+#archetypes tbody td {
+    background: rgba(229, 209, 167, 0.75);
+
+    line-height: 1.5;
+}
+
+/* =========================
+   VIRTUES & FLAWS ELVÁLASZTÓ
+   ========================= */
+
+#virtuesAndFlaws > div > div {
+    position: relative;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+}
+
+/* Rövid elválasztó vonal */
+#virtuesAndFlaws > div > div:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 80px;
+    height: 1px;
+
+    background-color: #8b6843;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+fieldset:disabled {
+    opacity: 0.45;
+    filter: grayscale(60%);
+}
+
+fieldset:disabled input,
+fieldset:disabled select {
+    cursor: not-allowed;
+}
