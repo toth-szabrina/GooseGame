@@ -287,3 +287,12 @@ fieldset:disabled input,
 fieldset:disabled select {
     cursor: not-allowed;
 }
+
+#archetypes table.lockedArchetype {
+    opacity: 0.35;
+    filter: grayscale(70%);
+}
+
+#archetypes table.lockedArchetype input {
+    cursor: not-allowed;
+}

@@ -8,7 +8,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <h1>Avaliable Xp points: <span id="counter"></span></h1>
+  <h1>Avaliable XP points: <span id="counter"></span></h1>
   <nav>
     <button onclick="showPage('sheet')">Character sheet</button>
     <button onclick="showPage('archetypes')">Archetypes</button>
@@ -29,6 +29,7 @@
           <input type="text" id="status" name="status"><br>
 
           <label>Archetypes:</label><br>
+          <fieldset class="archetypeLock lockedSection" id="archetypeFieldset">
           <select id="archetype1" name="archetype1">
             <option value="Leader">Leader</option>
             <option value="Diplomat">Diplomat</option>
@@ -39,7 +40,7 @@
             <option value="Soldier">Soldier</option>
             <option value="Champion">Champion</option>
             <option value="Artisan">Artisan</option>
-            <option value="Traveler">Artisan</option>
+            <option value="Traveler">Traveler</option>
           </select>
           /
           <select id="archetype2" name="archetype2">
@@ -52,8 +53,10 @@
             <option value="Soldier">Soldier</option>
             <option value="Champion">Champion</option>
             <option value="Artisan">Artisan</option>
-            <option value="Traveler">Artisan</option>
+            <option value="Traveler">Traveler</option>
           </select>
+          </fieldset><br>
+          <button type="button" id="ButtonA">Finalize Archetype</button>
           <br>
           <label for="player">Player:</label><br>
           <input type="text" id="player" name="player"><br>
@@ -137,7 +140,8 @@
           </div>
 
           <div class="page1Main">
-            <fieldset>
+            <fieldset class="skillsLock lockedSection" disabled>
+                <h3>Avaliable XP points for skills only: <span id="skillXPcounter"></span></h3>
           <div class="Skills">
             <label> Acrobatics(Ag)
               <input type="checkbox" name="acrobatics" value="1">
@@ -326,7 +330,7 @@
           </fieldset>
 
           <div class="page1Side">
-            <fieldset>
+            <fieldset class="luckCritLock lockedSection" disabled>
           <div class="luck">
             <label for="luck">Luck</label>
             <input type="checkbox" name="luck">
@@ -355,13 +359,17 @@
             <input type="checkbox" name="90"> +90 <br>
             <input type="checkbox" name="100"> +100 <br>
           </div>
+          </fieldset>
 
+          <fieldset class="combatLock lockedSection" disabled>
           <div class="combat section">
             <label for="initiative">Initiative</label><br>
             <input type="text" name="initiative"><br>
             <label for="damage">Damage bonus</label><br>
             <input type="text" name="damage"><br>
+            </fieldset>
 
+            <fieldset class="combatSkillsLock lockedSection" disabled>
             <div class="combat skills">
 
               <label>Archery(Ag)
@@ -405,7 +413,9 @@
               </label> <span class="thrown Min"></span>/<span class="thrown Max"></span><br>
 
             </div>
+            </fieldset>
           </div>
+
           </div>
           </div>
 
@@ -546,6 +556,7 @@
             </table>
           </div>
 
+          <fieldset class="wealthLock lockedSection" disabled>
           <div class="wealth">
             <h3>Wealth:</h3>
             <label><input type="checkbox" name="wealth"> Dominant</label><br>
@@ -555,7 +566,9 @@
             <label><input type="checkbox" name="wealth"> Poor</label><br>
             <label><input type="checkbox" name="wealth"> Destitute</label><br>
           </div>
+          </fieldset>
 
+          <fieldset class="VandFLock lockedSection" disabled>
           <div class="VandF">
             <table>
               <thead>
@@ -568,7 +581,9 @@
               </tbody>
             </table>
           </div>
+          </fieldset>
 
+          <fieldset class="statusLock lockedSection" disabled>
           <div class="status">
             <h3>Status:</h3>
             <label>12 - <input type="checkbox" name="status"> </label><br>
@@ -585,8 +600,10 @@
             <label>1 - <input type="checkbox" name="status"> </label><br>
             <label>0 - <input type="checkbox" name="status"> Branded One</label><br>
           </div>
+          </fieldset>
           </div>
 
+          <fieldset class="talentsLock lockedSection" disabled>
           <div class="talents">
             <table>
               <thead>
@@ -604,6 +621,7 @@
             </table>
 
           </div>
+          </fieldset>
           </div>
         </form>
     </section>
@@ -621,17 +639,21 @@
             <tr>
               <td><b>Expertise (Passive)</b>
 Choose one specialty within the Craft (Ag) skill (e.g., sewing, smithing, knot-tying, carpentry).
-When making a Craft check related to your specialty that has an Easy difficulty, you automatically succeed without rolling.</td>
+When making a Craft check related to your specialty that has an Easy difficulty, you automatically succeed without rolling.
+<input type="checkbox" class="talent 1"></td>
               <td><b>Hands On (Passive)</b>
-When you help another character with a task, instead of granting the usual +1d4, you grant them +1d6 to their roll.</td>
+When you help another character with a task, instead of granting the usual +1d4, you grant them +1d6 to their roll.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>Steady Hands (Passive)</b>
-When you successfully push a Craft (Ag) skill check, you do not lose any Strain Points. This does not apply if the check fails.</td>
-              <td></td>
+When you successfully push a Craft (Ag) skill check, you do not lose any Strain Points. This does not apply if the check fails.
+<input type="checkbox" class="talent 2"></td>
+              <td><input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
-              <td colspan="2"></td>
+              <td colspan="2"><input type="checkbox" class="talent 3"></td>
+              
             </tr>
           </tbody>
         </table>
@@ -647,19 +669,22 @@ When you successfully push a Craft (Ag) skill check, you do not lose any Strain 
             <tr>
               <td><b>Impressive display (Active, reaction)</b>
 Immediately after scoring a critical hit, or incapacitating a creature, choose a number of creatures within medium range up to your Presence, they regain one point of strain.
+<input type="checkbox" class="talent 1">
 </td>
               <td><b>Unfazed (Passive)</b>
-When an enemy makes a melee attack against you that successfully hits, but deals no damage, you regain 1 Strain.</td>
+When an enemy makes a melee attack against you that successfully hits, but deals no damage, you regain 1 Strain.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>Is that it? (Active, reaction)</b>
-After being missed by an attack, you may use a reaction to taunt the attacker, make an average Intimidation check. If successful the target is Disoriented until the end of your next turn, or until the attacker hits you with an attack.</td>
+After being missed by an attack, you may use a reaction to taunt the attacker, make an average Intimidation check. If successful the target is Disoriented until the end of your next turn, or until the attacker hits you with an attack.<input type="checkbox" class="talent 2"></td>
               <td><b>You're next! (Active, reaction)</b>
-Immediately after scoring a critical hit, or incapacitating a creature, choose a creature within medium range and make an average Intimidation check. If successful the target is Shaken by you until the end of your next turn.</td>
+Immediately after scoring a critical hit, or incapacitating a creature, choose a creature within medium range and make an average Intimidation check. If successful the target is Shaken by you until the end of your next turn.<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>To the Death (Active, minor action)</b>
 Once per day, suffer up to twice your Willpower in Strain. For 1 minute, add +10 to critical rolls you make or suffer, for each point of Strain suffered this way. You also ignore a number of your opponent's Defence points equal to the Strain suffered this way.
+<input type="checkbox" class="talent 3">
 </td>
             </tr>
           </tbody>
@@ -675,19 +700,23 @@ Once per day, suffer up to twice your Willpower in Strain. For 1 minute, add +10
           <tbody>
             <tr>
               <td><b>Ask the Right Questions (Passive)</b>
-Once a day add your Presence to any Insight check you make.</td>
+Once a day add your Presence to any Insight check you make.<input type="checkbox" class="talent 1"></td>
               <td><b>Careful wording (Passive)</b>
-When you successfully push a Deception (Cun) skill check, you do not lose any Strain Points. This does not apply if the check fails.</td>
+When you successfully push a Deception (Cun) skill check, you do not lose any Strain Points. This does not apply if the check fails.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>Well rounded (Passive)</b>
-Choose any two skills. You gain one rank in each of them. You can't raise a skill above rank 2 in this way.</td>
+Choose any two skills. You gain one rank in each of them. You can't raise a skill above rank 2 in this way.
+<input type="checkbox" class="talent 2"></td>
               <td><b>Let’s keep things Civil (Active, Out of Combat)</b>
-When the GM calls for an initiative roll, you may spend 2 Strain Points to attempt to delay hostilities. Choose any number of targets within short range. Each must make an Average Willpower check. On a failure, the target cannot use any actions during the first round of combat. The effect ends early if any hostile action is taken against the tergets(at the GM’s discretion).</td>
+When the GM calls for an initiative roll, you may spend 2 Strain Points to attempt to delay hostilities. Choose any number of targets within short range. Each must make an Average Willpower check. On a failure, the target cannot use any actions during the first round of combat. The effect ends early if any hostile action is taken against the tergets(at the GM’s discretion).
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>Blather (Active, action)</b>
-Make a difficult Charm (Pres) or Deception (Cun) check (extreme if during combat) if successful, one targeted creature is disoriented until the start of your next turn. On a critical success choose one additional target.</td>
+Make a difficult Charm (Pres) or Deception (Cun) check (extreme if during combat) if successful, one targeted creature is disoriented until the start of your next turn. On a critical success choose one additional target.
+<input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -703,18 +732,22 @@ Make a difficult Charm (Pres) or Deception (Cun) check (extreme if during combat
             <tr>
               <td><b>Lighten the Mood (Active, out of combat)</b>
 When you recover Strain as part of a short rest, you may perform a song or other form of entertainment to increase the amount recovered by 2 for each other creature of your choice. Reduce the amount of Strain you recover by 1 for each target, to a minimum of 1.
-Each character can benefit from this ability only once per short rest.</td>
-              <td></td>
+Each character can benefit from this ability only once per short rest.
+<input type="checkbox" class="talent 1"></td>
+              <td><input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>What in the world could that be!? (Active, action)</b>
-Spend two points of strain and choose a number of creatures within Short range up to your Presence. For the next minute they increase the difficulty of all Spot hidden (Cun) and Vigilance (Will) checks by one, to a maximum of Extreme.</td>
+Spend two points of strain and choose a number of creatures within Short range up to your Presence. For the next minute they increase the difficulty of all Spot hidden (Cun) and Vigilance (Will) checks by one, to a maximum of Extreme.
+<input type="checkbox" class="talent 2"></td>
               <td><b>Resolve (Passive)</b>
-When you suffer Strain involuntarily, reduce the amount suffered by 1, to a minimum of 1.</td>
+When you suffer Strain involuntarily, reduce the amount suffered by 1, to a minimum of 1.
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>Inspiration (Active, reaction)</b>
-Immediately after rolling a critical success, choose a number of creatures within medium range up to your Presence, they regain one point of strain.</td>
+Immediately after rolling a critical success, choose a number of creatures within medium range up to your Presence, they regain one point of strain.
+<input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -729,17 +762,22 @@ Immediately after rolling a critical success, choose a number of creatures withi
           <tbody>
             <tr>
               <td><b>'Tis but a Scratch! (Active, reaction)</b>
-Once per day when an ally within short range suffers a critical hit, make a difficult Medicine check, to stop the ally from gaining a critical injury.</td>
+Once per day when an ally within short range suffers a critical hit, make a difficult Medicine check, to stop the ally from gaining a critical injury.
+<input type="checkbox" class="talent 1"></td>
               <td><b>Proper Treatment (Passive)</b>
-When you make a Medicine check to treat or heal a Critical Injury, reduce the difficulty by one.</td>
+When you make a Medicine check to treat or heal a Critical Injury, reduce the difficulty by one.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>??? (Passive)</b>
-When you suffer more than 3 points of Strain from a single involuntary source, you may reduce the amount lost by 1.</td>
-              <td>You can attempt to stabilise a character suffering from the Bleeding Out condition, even if another stabilisation attempt was made on them earlier in the same round.</td>
+When you suffer more than 3 points of Strain from a single involuntary source, you may reduce the amount lost by 1.
+<input type="checkbox" class="talent 2"></td>
+              <td>You can attempt to stabilise a character suffering from the Bleeding Out condition, even if another stabilisation attempt was made on them earlier in the same round.
+                <input type="checkbox" class="talent 2">
+              </td>
             </tr>
             <tr>
-              <td colspan="2"></td>
+              <td colspan="2"><input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -754,19 +792,24 @@ When you suffer more than 3 points of Strain from a single involuntary source, y
           <tbody>
             <tr>
               <td><b>Fall back!*** (Active, minor action)</b>
-While engaged with an opponent, you may spend a number of Strain Points up to your ranks in Leadership to allow the same number of allies within engaged range, to move into short range as a reaction.</td>
+While engaged with an opponent, you may spend a number of Strain Points up to your ranks in Leadership to allow the same number of allies within engaged range, to move into short range as a reaction.
+<input type="checkbox" class="talent 1"></td>
               <td><b>??? (Passive)</b>
-When you suffer more than 3 points of Strain from a single involuntary source, you may reduce the amount lost by 1.</td>
+When you suffer more than 3 points of Strain from a single involuntary source, you may reduce the amount lost by 1.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>That’s How It’s Done! (Active, reaction)</b>
-Immediately after scoring a critical hit, or incapacitating a creature, you may suffer a number of strain equal to the number of creatures you choose (up to your Presence). Each chosen creature within medium range reduces the difficulty of their next attack by one, until the end of your next turn.</td>
+Immediately after scoring a critical hit, or incapacitating a creature, you may suffer a number of strain equal to the number of creatures you choose (up to your Presence). Each chosen creature within medium range reduces the difficulty of their next attack by one, until the end of your next turn.
+<input type="checkbox" class="talent 2"></td>
               <td><b>Stop this madness! (Active, reaction)</b>
-When an allied character within engaged range is targeted by a melee attack, before the attack roll is made you may suffer 2 points of strain and make a Difficult Leadership or Intimidation check. If successful, increase the difficulty of the attack by one step for that attack.</td>
+When an allied character within engaged range is targeted by a melee attack, before the attack roll is made you may suffer 2 points of strain and make a Difficult Leadership or Intimidation check. If successful, increase the difficulty of the attack by one step for that attack.
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>Stand your ground! (Active, action)</b>
-Make a difficult Leadership check, choose up to three creatures within short range, they immediately regain a number of strain equal to your presence. You can use this ability once per long rest.</td>
+Make a difficult Leadership check, choose up to three creatures within short range, they immediately regain a number of strain equal to your presence. You can use this ability once per long rest.
+<input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -781,19 +824,22 @@ Make a difficult Leadership check, choose up to three creatures within short ran
           <tbody>
             <tr>
               <td><b>Uncanny Foresight (Active, out of combat)</b>
-After making a Vigilance or Initiative roll you may spend a number of Strain Points up to your Willpower and add the same number to that roll.</td>
+After making a Vigilance or Initiative roll you may spend a number of Strain Points up to your Willpower and add the same number to that roll.
+<input type="checkbox" class="talent 1"></td>
               <td><b>Minor Curse (Active, minor action)</b>
 Once per long rest, choose a creature within short range and name a simple, mundane action it might take (such as drawing a weapon, opening a door, or mounting a horse).
-The first time the target attempts that action, the GM calls for an Easy check to resolve it.</td>
+The first time the target attempts that action, the GM calls for an Easy check to resolve it.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>Unsettling Curse (Active, major action)</b>
-Once per short rest you may spend 3 points of strain and choose a target within Short range. The target must make a Difficult Discipline (Will) check. On a failure they are Disoriented for 1 round and Shaken until they finish a short rest.</td>
+Once per short rest you may spend 3 points of strain and choose a target within Short range. The target must make a Difficult Discipline (Will) check. On a failure they are Disoriented for 1 round and Shaken until they finish a short rest.<input type="checkbox" class="talent 2"></td>
               <td><b>Hardened (Passive)</b>
-Reduce the difficulty of every check made to resist or avoid fear or the Shaken condition by one.</td>
+Reduce the difficulty of every check made to resist or avoid fear or the Shaken condition by one.
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
-              <td colspan="2"></td>
+              <td colspan="2"><input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -808,19 +854,23 @@ Reduce the difficulty of every check made to resist or avoid fear or the Shaken 
           <tbody>
             <tr>
               <td><b>Steady Mind (Passive)</b>
-When you successfully push a knowledge skill check (History, Lore, Medicine or Religion), you do not lose any Strain Points. This does not apply if the check fails.</td>
+When you successfully push a knowledge skill check (History, Lore, Medicine or Religion), you do not lose any Strain Points. This does not apply if the check fails.
+<input type="checkbox" class="talent 1"></td>
               <td><b>Well rounded (Passive)</b>
-Choose any 2 skills. You gain one rank in each of them, you can't raise a skill above rank 2 in this way.</td>
+Choose any 2 skills. You gain one rank in each of them, you can't raise a skill above rank 2 in this way.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>It can’t be that hard… (Passive)</b>
-Once per day, when making a non-combat skill check, you may make an Intelligence check instead. This does not affect the difficulty of the check.</td>
+Once per day, when making a non-combat skill check, you may make an Intelligence check instead. This does not affect the difficulty of the check.
+<input type="checkbox" class="talent 2"></td>
               <td><b>Measure the Opposition (Active, Out of Combat)</b>
-After observing a creature for at least one minute or exchanging a few words, choose one characteristic (Strength, Agility, Constitution, Cunning, Intelligence, Willpower, or Presence). The GM tells you if it is higher, lower, or equal to your own. Usable once per target.</td>
+After observing a creature for at least one minute or exchanging a few words, choose one characteristic (Strength, Agility, Constitution, Cunning, Intelligence, Willpower, or Presence). The GM tells you if it is higher, lower, or equal to your own. Usable once per target.
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>Shared knowledge (Active, action)</b>
-Make an average Lore check (difficult while in combat) and choose a willing target within short range. The next time the target makes a skill check in which you have at least 1 rank, they add 1d4 to their check.</td>
+Make an average Lore check (difficult while in combat) and choose a willing target within short range. The next time the target makes a skill check in which you have at least 1 rank, they add 1d4 to their check.<input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -835,19 +885,23 @@ Make an average Lore check (difficult while in combat) and choose a willing targ
           <tbody>
             <tr>
               <td><b>Quick draw (Active, free action)</b>
-Once per round may draw or holster a weapon or an object as a free action.</td>
+Once per round may draw or holster a weapon or an object as a free action.
+<input type="checkbox" class="talent 1"></td>
               <td><b>Hardened (Passive)</b>
-Reduce the difficulty of every check made to resist or avoid fear or the Shaken condition by one.</td>
+Reduce the difficulty of every check made to resist or avoid fear or the Shaken condition by one.
+<input type="checkbox" class="talent 1"></td>
             </tr>
             <tr>
               <td><b>We’ll take him together (Active, free action)</b>
-When you share initiative with an ally and start your turn within Engaged range of them, if you both choose to make an attack during your turns, you may spend 1 Strain to reduce the difficulty of both attacks by one, to a minimum of Easy.</td>
+When you share initiative with an ally and start your turn within Engaged range of them, if you both choose to make an attack during your turns, you may spend 1 Strain to reduce the difficulty of both attacks by one, to a minimum of Easy.<input type="checkbox" class="talent 2"></td>
               <td><b>Hold the Line*** (Active, reaction)</b>
-When an enemy enters Engaged range of you, you may force them to make an Easy Discipline (Will) check. On a failure, they become Shaken until the end of combat.</td>
+When an enemy enters Engaged range of you, you may force them to make an Easy Discipline (Will) check. On a failure, they become Shaken until the end of combat.
+<input type="checkbox" class="talent 2"></td>
             </tr>
             <tr>
               <td colspan="2"><b>No time to die (Active, reaction)</b>
-Once per long rest, when you are reduced to 0 Hit Points, spend your reaction to regain a number of Strain Points equal to your Willpower.</td>
+Once per long rest, when you are reduced to 0 Hit Points, spend your reaction to regain a number of Strain Points equal to your Willpower.
+<input type="checkbox" class="talent 3"></td>
             </tr>
           </tbody>
         </table>
@@ -887,30 +941,37 @@ Virtues represent anything objectively good, but at the very least useful about 
   <h3>1 point Virtues</h3>
   <div>
     <b>Ambidextrous:</b> Probably through a lot of training, you are equally skilled with both of your hands. You suffer no penalties for using your non-dominant hand in combat, tool use, or skill checks. This virtue may occasionally reduce difficulty in tasks requiring coordination or two-handed finesse, at the GM’s discretion.
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Cat-like Balance:</b> You possess a great innate sense of balance. You may reduce difficulty of all balance-related checks by one.
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Citizen</b>
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Common Sense:</b> You have a bad feeling about this. If your character has common sense, the GM might let you know, when you are doing something… well… against all common sense (yes, I could also have said stupid). This virtue can be particularly useful for newer players (and GMs).
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Light Sleeper:</b> You sleep with one eye open and awaken instantly at any sign of danger. While asleep, the GM may call for an Extreme Vigilance (Will) check to detect approaching threats.
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Literate*:</b> You can read and write. Simple as that. Useful, isn’t it?
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
   <div>
     <b>Natural Leader:</b> When trying to grab the attention of, or direct a group of people, you may decrease the difficulty of checks by one.
+    <input type="checkbox" class="Virtue 1">
   </div>
   <br>
 </div>
@@ -919,34 +980,42 @@ Virtues represent anything objectively good, but at the very least useful about 
   <h3>2 point Virtues</h3>
   <div>
     <b>Brutally Creative:</b> “How ‘bout a magic trick?” When using an improvised melee weapon, it gains the Vicious 3 property. Alternatively, if it already has the Vicious property, increase its rating by 2.
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Code of Honor:</b> Work with your GM to work out the specifics of your code and follow it. When following your code creates a meaningful complication or requires a genuine sacrifice, regain 1 strain at the GM's discretion.
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Keen-eyed:</b> You may spend one Strain to take the Aim minor action twice in your turn.
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Lordly Presence:</b> No matter how little power or status you may have, you still have your dignity. There is just something about you that commands respect. You may decrease the difficulty of any social check made against characters with either a status or wealth equal to, or lower than yours, by one (at the GM’s discretion).
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Quick reflexes:</b> When rolling initiative, roll 1d8 plus your ranks in the Vigilance skill.
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Rapid recovery:</b> When regaining strain as part of a short rest, heal 1 additional strain.
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Unremarkable:</b> Your face is difficult to remember. Upgrade the difficulty of checks made to identify the character by one. Based on your character’s description or their other flaws, virtues, or possibly critical injuries, you might not be able to choose this virtue. (For example, a character being a Giant of a man, or missing an eye would be rather recognisable.) Sorry, what was your name again?
+    <input type="checkbox" class="Virtue 2">
   </div>
   <br>
   <div>
     <b>Whisperer:</b> Animals seem unusually comfortable around you. A hungry predator or angry guard dog might leave you alone, scared animals might calm at your mere touch. The GM may allow you to calm, guide, or otherwise influence an animal, or to understand their intentions or emotional state in situations where this would normally be impossible.
+    <input type="checkbox" class="Virtue 2">
   </div>
 </div>
 
@@ -954,22 +1023,27 @@ Virtues represent anything objectively good, but at the very least useful about 
   <h3>3 point Virtues</h3>
   <div>
     <b>Bruiser:</b> Successful melee or unarmed attacks deal +1 damage against Shaken creatures. Kicking someone when they are down is dishonourable, but oh so easy.
+    <input type="checkbox" class="Virtue 3">
   </div>
   <br>
   <div>
-    <b>Eidetic Memory:</b> You can accurately recall people and information. If you chose this virtue, it might be a good idea to keep notes on your game, both for the sake of easier and more enjoyable gameplay and your GM’s sanity. 
+    <b>Eidetic Memory:</b> You can accurately recall people and information. If you chose this virtue, it might be a good idea to keep notes on your game, both for the sake of easier and more enjoyable gameplay and your GM’s sanity.
+    <input type="checkbox" class="Virtue 3">
   </div>
   <br>
   <div>
     <b>Marked one*:</b> You were either born into a good family or fought hard to gain this position. Either way, you proudly wear your own mark on your face, displaying your power and wealth for all the world to see. You are however a lot easier to recognize. Your status is marked one.
+    <input type="checkbox" class="Virtue 3">
   </div>
   <br>
   <div>
     <b>Patron*:</b> You have powerful friends... Work with your GM to determine who your patron is exactly. They might assist you in many ways, but when you invoke your patron's name in the right context, you may be treated as having your patron's Status for the purpose of social interactions, at the GM's discretion.
+    <input type="checkbox" class="Virtue 3">
   </div>
   <br>
   <div>
     <b>Tough:</b> So, you’re a tough guy? Like it really rough guy? Increase your max health by +2.
+    <input type="checkbox" class="Virtue 3">
   </div>
 </div>
 
@@ -977,14 +1051,17 @@ Virtues represent anything objectively good, but at the very least useful about 
   <h3>4 point Virtues</h3>
   <div>
     <b>Giant of a man:</b> You are a big boy (or girl)! Generally, this means being over 2 meters, or 6’6’’ and weighing in at least 110 kg, or 240 pounds. Increase your carrying capacity by two and maximum hp by one. Finding fitting armour or clothing can prove difficult and cramped spaces and low ceilings can easily become a problem.
+    <input type="checkbox" class="Virtue 4">
   </div>
   <br>
   <div>
     <b>Prodigy:</b> Increase your ranks in a skill of your choice from four to five.
+    <input type="checkbox" class="Virtue 4">
   </div>
   <br>
   <div>
     <b>Unstoppable:</b> If a critical injury roll is one, or reduced to one, you do not receive a critical injury.
+    <input type="checkbox" class="Virtue 4">
   </div>
 </div>
 
@@ -992,6 +1069,7 @@ Virtues represent anything objectively good, but at the very least useful about 
   <h3>8 point Virtues</h3>
   <div>
     <b>Once in a Generation:</b> Increase one characteristic from four to five.
+    <input type="checkbox" class="Virtue 8">
   </div>
 </div>
 
@@ -1003,42 +1081,52 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
 
   <div>
     <b>Aged:</b> Oh my, how time flies by! You are most likely over 50 but probably still younger than 70. Lower one physical characteristic (Str, Ag, Con) by one rank.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Bad Hearing:</b> Increase the difficulty of every skill check involving the use of hearing. Usually Vigilance (Will) or Spot Hidden (Wis).
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Black Sheep*:</b> You are considered an embarrassment or disappointment by your family, community, or peers. When interacting with members of the group that rejected you, the GM may increase the difficulty of social checks. You may only take this flaw if your status is Citizen or Marked One.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Disgraced:</b> Your reputation has been badly damaged (work with your GM to determine the exact reasons why). Reduce your Status Score by 2. You may take this flaw up to three times.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Peculiar Tastes:</b> You require particular comforts or conditions to rest properly. Choose a specific requirement, such as a particular food, a certain quality of lodging (a private room, etc.), or another almost reasonable condition. Unless this requirement is met, you regain 1d4 less strain at the end of your long rest.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Prone to Nightmares*:</b> Your sleep is frequently disturbed by vivid nightmares. The GM may call for an average Willpower check after a long rest, featuring a particularly disturbing nightmare. On a failure you regain 1d4 less strain at the end of your long rest.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Short fuse:</b> “What did you just say!?” You have a habit, of getting really worked up, over really small things. The GM may call for a Discipline (Will) check when you attempt to stay calm, when pressed.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
-    <b>Soft-hearted:</b> You find it difficult to deliberately cause suffering to those who are helpless or undeserving. The GM may call for a Discipline (Will) check when you attempt to act cruelly towards or hurt such a creature. On a lost check suffer 1 point of Strain. Regardless of the result you should narrate and roleplay your character’s reluctance accordingly. 
+    <b>Soft-hearted:</b> You find it difficult to deliberately cause suffering to those who are helpless or undeserving. The GM may call for a Discipline (Will) check when you attempt to act cruelly towards or hurt such a creature. On a lost check suffer 1 point of Strain. Regardless of the result you should narrate and roleplay your character’s reluctance accordingly.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>The Animals Know:</b> Animals simply don't like you. Dogs bark at you, horses become restless in your presence, geese hiss and threaten you, and even normally docile animals may react with unexplained hostility. The GM may increase the difficulty of checks made to handle, calm, or influence animals by one, and animals may occasionally react negatively to your presence for no apparent reason.
+    <input type="checkbox" class="Flaw 1">
   </div>
   <br>
   <div>
     <b>Ugly:</b> You aren’t hideous per se, you have an interesting face, a hump or something similar. Decrease your Presence by 1. This might mean that you are more easily recognisable, but usually just simply hard to look at directly. 
+    <input type="checkbox" class="Flaw 1">
   </div>
 </div>
 
@@ -1046,58 +1134,72 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
   <h3>2 point Flaws</h3>
   <div>
     <b>Awkward:</b> Your Presence is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Brutally Scarred:</b> Whatever happened to you, now you’ve got yourself a face, only a mother could love. On the bright side, it is rather scary. Decrease your Presence by one and decrease the difficulty of every Intimidation check by one.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Clumsy:</b> Your Agility is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Cowardly:</b> When under the Shaken condition, you must make a difficult Discipline (Will) check at the beginning of your every turn. On a failed check, you must spend your turn running, hiding or otherwise avoiding the perceived danger. Regardless of the result, narrate your character’s actions accordingly.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Chronic Pain:</b> You suffer from persistent pain that worsens when you push yourself beyond your limits. Whenever you push a failed roll, you lose 1 additional Strain.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Dim:</b> Your Intelligence is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Feeble Minded:</b> Your Willpower is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
-    <b>Frail:</b> Your Constitution is 1 
+    <b>Frail:</b> Your Constitution is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
-    <b>Gullible:</b> You are unusually and unreasonably trusting and have difficulty recognising when someone is lying to you. Increase the difficulty of Insight (Cun) checks made to recognise or resist deception by one. 
+    <b>Gullible:</b> You are unusually and unreasonably trusting and have difficulty recognising when someone is lying to you. Increase the difficulty of Insight (Cun) checks made to recognise or resist deception by one.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Insomniac:</b> You have difficulty getting sufficient sleep. When spending a long rest, you only recover 1d6 plus your Willpower Strain Points. You still heal normally.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Missing an eye:</b> You are missing an eye. Increase the difficulty of checks requiring depth perception, or peripheral vision by one, to a maximum of Extreme. This includes ranged attacks beyond Short range. On the bright side, you’d make a splendid pirate.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Simple:</b> Your Wisdom is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Slow:</b> When rolling initiative, roll 1d4 plus your ranks in the Vigilance skill.
+    <input type="checkbox" class="Flaw 2">
   </div>
   <br>
   <div>
     <b>Weak:</b> “You couldn’t lift a wheel of cheese, you c**t!” Your Strength is 1
+    <input type="checkbox" class="Flaw 2">
   </div>
 </div>
 
@@ -1105,22 +1207,27 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
   <h3>3 point Flaws</h3>
   <div>
     <b>Bad Sight:</b> Increase the difficulty of every skill check relying on eyesight by one. (Generally these include Archery (Ag), Spot hidden (Cun), Thrown (Ag) or Vigilance (Will), but the GM as always has the final say)
+    <input type="checkbox" class="Flaw 3">
   </div>
   <br>
   <div>
     <b>Chronic Illness:</b> It may not be visible from the outside, or even immediately noticeable, but you suffer from a persistent illness that weakens your body. Reduce your maximum Health by 2.
+    <input type="checkbox" class="Flaw 3">
   </div>
   <br>
   <div>
     <b>Lame:</b> You can only use 2 movement actions per turn, and your speed is halved outside of combat.
+    <input type="checkbox" class="Flaw 3">
   </div>
   <br>
   <div>
     <b>Missing Hand:</b> You are missing a hand. You cannot effectively use weapons or tools requiring both hands, and tasks requiring two hands may have their difficulty increased by up to two. Certain tasks may simply be impossible.
+    <input type="checkbox" class="Flaw 3">
   </div>
   <br>
   <div>
     <b>Slave</b>
+    <input type="checkbox" class="Flaw 3">
   </div>
 </div>
 
@@ -1128,14 +1235,17 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
   <h3>4 point Flaws</h3>
   <div>
     <b>Deaf</b>
+    <input type="checkbox" class="Flaw 4">
   </div>
   <br>
   <div>
     <b>Missing Leg:</b> You are missing a leg. Your movement is severely impaired. You have only one movement action per turn and your speed is halved outside combat. You require a cane, crutch or someone to lean on to be able to walk. Without any support movement counts as a major action and your speed is quartered outside combat.
+    <input type="checkbox" class="Flaw 4">
   </div>
   <br>
   <div>
     <b>Mute:</b> Whether from an old sickness, curse, or just a good old-fashioned pair of pincers, you can’t speak. You can still communicate with the GM and narrate your actions.
+    <input type="checkbox" class="Flaw 4">
   </div>
 </div>
 
@@ -1143,6 +1253,7 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
   <h3>5 point Flaws</h3>
   <div>
     <b>Blind:</b> You cannot see. All checks that rely on sight are made at Extreme difficulty. Decrease the difficulty of incoming melee attacks by one. You cannot make ranged attacks beyond the Engaged range. The GM may rule that some actions requiring vision are impossible.
+    <input type="checkbox" class="Flaw 5">
   </div>
 </div>
 
@@ -1150,6 +1261,7 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
   <h3>6 point Flaws</h3>
   <div>
     <b>Ancient</b>
+    <input type="checkbox" class="Flaw 6">
   </div>
 </div>
 
@@ -1158,6 +1270,7 @@ Flaws range from less than desirable personality traits to (sometimes quite lite
 <div>
   <b>Branded one*:</b>
 You are a branded one, an outcast of society, sentenced to death. Anyone might kill you on sight without any consequences. Your status is branded one and cannot be increased.
+<input type="checkbox" class="Flaw 7">
 </div>
 </div>
     </section>
