@@ -1,3 +1,4 @@
+
 .page {
     display: none;
 }
@@ -32,10 +33,12 @@ body {
 
 main {
     width: min(1400px, 95%);
+    min-width: 0;
 }
 
 form {
     width: 100%;
+    min-width: 0;
 }
 
 .characterBasics,
@@ -61,6 +64,7 @@ form {
     border-radius: 14px;
 
     padding: 20px;
+    min-width: 0;
 
     box-shadow:
         0 5px 10px rgba(35, 24, 15, 0.22),
@@ -91,7 +95,7 @@ h3 {
 
 .characteristics {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 12px;
 
     margin: 30px auto;
@@ -108,16 +112,18 @@ h3 {
     text-transform: uppercase;
     font-size: 0.85rem;
     letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
 }
 
 .characteristics input {
     width: 60px;
+    max-width: 100%;
     text-align: center;
 }
 
 .combatPoints {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
 
     max-width: 850px;
@@ -135,6 +141,12 @@ h3 {
 
     align-items: start;
     margin-top: 40px;
+}
+
+.page1Main > *,
+.page1Side > *,
+.page2Grid > * {
+    min-width: 0;
 }
 
 .page1Side {
@@ -162,7 +174,7 @@ h3 {
     margin: auto;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -170,6 +182,10 @@ h3 {
     width: min(850px, 100%);
     margin: 30px auto;
 }
+
+/* =========================
+   INPUTS
+   ========================= */
 
 input[type="text"],
 input[type="number"],
@@ -183,12 +199,25 @@ select {
 
     color: #2c2118;
     font-family: inherit;
+
+    max-width: 100%;
+    min-width: 0;
 }
 
 input:focus,
 select:focus {
     outline: 1px solid #8b6843;
     background: rgba(255, 248, 224, 0.8);
+}
+
+textarea {
+    max-width: 100%;
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 /* =========================
@@ -213,7 +242,6 @@ select:focus {
         inset 0 0 18px rgba(90, 60, 30, 0.08);
 }
 
-
 /* Belső cellák */
 
 #archetypes th,
@@ -222,7 +250,6 @@ select:focus {
     padding: 16px;
     vertical-align: top;
 }
-
 
 /* Archetype neve */
 
@@ -237,7 +264,6 @@ select:focus {
 
     padding: 12px;
 }
-
 
 /* Talentek */
 
@@ -258,6 +284,7 @@ select:focus {
 }
 
 /* Rövid elválasztó vonal */
+
 #virtuesAndFlaws > div > div:not(:last-child)::after {
     content: "";
 
@@ -272,10 +299,15 @@ select:focus {
     background-color: #8b6843;
 }
 
+/* =========================
+   DISABLED ELEMENTS
+   ========================= */
+
 fieldset {
     border: none;
     padding: 0;
     margin: 0;
+    min-width: 0;
 }
 
 fieldset:disabled {
@@ -295,4 +327,310 @@ fieldset:disabled select {
 
 #archetypes table.lockedArchetype input {
     cursor: not-allowed;
+}
+
+/* =========================
+   TABLET / KISEBB LAPTOP
+   ========================= */
+
+@media screen and (max-width: 1024px) {
+
+    main {
+        width: 95%;
+    }
+
+    .characteristics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .combatPoints {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page1Main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .page2Grid {
+        gap: 20px;
+    }
+
+    #archetypes table {
+        width: 100%;
+    }
+
+    #archetypes th,
+    #archetypes td {
+        padding: 12px;
+    }
+}
+
+/* =========================
+   MOBIL NÉZET
+   ========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 0.95rem;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+        margin: 20px 0;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    /* Panelek */
+
+    .characterBasics,
+    .characteristics > div,
+    .combatPoints > div,
+    .Skills,
+    .luck,
+    .criticalInjuries,
+    .combat.section,
+    .Weapons,
+    .inventory,
+    .backpack,
+    .wealth,
+    .VandF,
+    .status,
+    .talents {
+        padding: 14px 12px;
+
+        border-radius: 10px;
+        outline-offset: -4px;
+    }
+
+    /* Alapadatok */
+
+    .characterBasics {
+        width: 100%;
+        margin: 15px auto;
+    }
+
+    .characterBasics input[type="text"],
+    .characterBasics select {
+        width: 100%;
+    }
+
+    /* Characteristics */
+
+    .characteristics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+
+        margin: 20px auto;
+    }
+
+    .characteristics > div {
+        padding: 12px 8px;
+    }
+
+    .characteristics label {
+        font-size: 0.75rem;
+    }
+
+    .characteristics input {
+        width: 65px;
+        margin-top: 6px;
+    }
+
+    /* Combat Points */
+
+    .combatPoints {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+
+        margin: 20px auto;
+    }
+
+    .combatPoints input[type="number"] {
+        width: 65px;
+    }
+
+    /* Első oldal */
+
+    .page1Main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+
+        margin-top: 20px;
+    }
+
+    .page1Side {
+        gap: 15px;
+    }
+
+    .Weapons {
+        width: 100%;
+        margin: 20px auto;
+    }
+
+    /* Második oldal */
+
+    .sheetPage2 {
+        margin-top: 30px;
+    }
+
+    .page2Grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .inventory {
+        width: 100%;
+        margin: 0 auto 20px;
+    }
+
+    .talents {
+        width: 100%;
+        margin: 20px auto;
+    }
+
+    /* Beviteli mezők */
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+        font-size: 16px;
+        min-height: 36px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+    }
+
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"] {
+        min-height: 44px;
+        max-width: 100%;
+        font-size: 0.95rem;
+        white-space: normal;
+    }
+
+    /* Táblázatok vízszintes görgetése */
+
+    .Skills,
+    .Weapons,
+    .inventory,
+    .backpack,
+    .wealth,
+    .criticalInjuries,
+    .combat.section,
+    .talents,
+    .status,
+    .VandF,
+    #archetypes {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    table th,
+    table td {
+        padding: 6px;
+    }
+
+    table input[type="number"] {
+        width: 55px;
+    }
+
+    table input[type="text"] {
+        min-width: 80px;
+    }
+
+    /* Archetype táblázatok */
+
+    #archetypes table {
+        width: 100%;
+        margin: 15px auto;
+
+        border-radius: 10px;
+    }
+
+    #archetypes th,
+    #archetypes td {
+        padding: 10px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    #archetypes thead th {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+    }
+
+    #archetypes tbody td {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    /* Virtues & Flaws */
+
+    #virtuesAndFlaws > div > div {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    #virtuesAndFlaws > div > div:not(:last-child)::after {
+        width: 60px;
+    }
+}
+
+/* =========================
+   EXTRA KESKENY MOBIL
+   ========================= */
+
+@media screen and (max-width: 360px) {
+
+    main {
+        width: 96%;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .characteristics,
+    .combatPoints {
+        gap: 8px;
+    }
+
+    .characteristics label {
+        font-size: 0.7rem;
+        letter-spacing: 0.02em;
+    }
+
+    .characteristics > div,
+    .combatPoints > div {
+        padding: 10px 6px;
+    }
+
+    #archetypes th,
+    #archetypes td {
+        padding: 8px 6px;
+    }
 }
